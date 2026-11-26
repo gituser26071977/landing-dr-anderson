@@ -2,7 +2,7 @@
 
 import { ScrollReveal } from "../components/ScrollReveal";
 import { Leaf, Moon, Heart, Brain, ArrowRight } from "lucide-react";
-import { WHATSAPP_LINK } from "@/lib/constants";
+import Link from "next/link";
 
 const indicacoes = [
   {
@@ -76,9 +76,7 @@ export function Cannabis() {
 
             <ScrollReveal delay={0.5}>
               <a
-                href={WHATSAPP_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/cannabis-medicinal"
                 className="inline-flex items-center justify-center border-2 border-[#2D5A3D] text-[#2D5A3D] hover:bg-[#2D5A3D] hover:text-white px-6 py-3 rounded-lg font-medium text-sm transition-all duration-300 group"
               >
                 Saber Mais sobre Indicações

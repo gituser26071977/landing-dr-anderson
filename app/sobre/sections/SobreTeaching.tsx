@@ -55,7 +55,7 @@ export function SobreTeaching() {
                 <Mic className="w-20 h-20 text-white/5 group-hover:text-[#C9A962]/20 transition-colors duration-1000" />
                 <div className="absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-black to-transparent">
                   <div className="text-[10px] tracking-widest uppercase text-[#C9A962] mb-2">Public Speaking</div>
-                  <div className="text-lg font-light italic">"A tecnologia é o estetoscópio do futuro."</div>
+                  <div className="text-lg font-light italic">"O ultrassom é o novo estetoscópio!"</div>
                 </div>
               </div>
             </ScrollReveal>

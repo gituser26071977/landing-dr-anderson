@@ -39,13 +39,13 @@ export function ThisMayBeYou() {
           </ScrollReveal>
           <ScrollReveal delay={0.1}>
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-normal text-white leading-tight mb-6">
-              Nem sempre o problema é falta de força.{" "}
+              Nem sempre o problema é falta de força de vontade, intenção, desejo ou planejamento.{" "}
               <span className="text-[#C9A962]">Às vezes, é exaustão acumulada.</span>
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={0.2}>
             <p className="text-lg text-white/80 leading-relaxed">
-              Tem dores que ninguém vê, mas a pessoa sente todos os dias. A primeira
+              Tem dores que ninguém vê, mas a pessoa sente todos os dias. Muitas vezes, a exaustão acumulada é parte do que causa essa paralisia. A primeira
               etapa do cuidado é reconhecer o padrão — sem julgamento, sem
               simplificações.
             </p>

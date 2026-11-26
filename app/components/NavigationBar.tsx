@@ -16,6 +16,7 @@ const navLinks = [
   { href: "#cannabis", label: "Cannabis" },
   { href: "#faq", label: "Dúvidas" },
   { href: "/sobre", label: "Trajetória" },
+  { href: "/portfolio", label: "Portfólio" },
 ];
 
 export function NavigationBar() {
@@ -69,8 +70,7 @@ export function NavigationBar() {
                   key={link.href}
                   href={link.href}
                   onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(link.href);
+                    if (link.href.startsWith("#")) { e.preventDefault(); scrollToSection(link.href); }
                   }}
                   className="relative text-[#4A4A4A] hover:text-[#2D5A3D] transition-colors font-medium text-sm whitespace-nowrap group"
                 >
@@ -130,8 +130,7 @@ export function NavigationBar() {
                       key={link.href}
                       href={link.href}
                       onClick={(e) => {
-                        e.preventDefault();
-                        scrollToSection(link.href);
+                        if (link.href.startsWith("#")) { e.preventDefault(); scrollToSection(link.href); }
                       }}
                       className="text-base font-medium text-[#4A4A4A] hover:text-[#2D5A3D] transition-colors py-3 border-b border-[#F0F2EE]"
                     >

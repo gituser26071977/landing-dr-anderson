@@ -21,6 +21,52 @@ const pillars = [
   }
 ];
 
+const scooters: { src: string; label: string; destaque?: boolean }[] = [
+  { src: "/images/sustentabilidade/scooter-praia.jpg", label: "Mobilidade elétrica — uso diário", destaque: true },
+  { src: "/images/sustentabilidade/scooter-recarga.jpg", label: "Recarga — energia na tomada" },
+  { src: "/images/sustentabilidade/scooter-garagem.jpg", label: "Carregando no dia a dia" },
+  { src: "/images/sustentabilidade/scooter-800w.jpg", label: "A máquina em casa" },
+  { src: "/images/sustentabilidade/scooter-oficina-externa.jpg", label: "Trabalho no quintal — sem combustível" },
+];
+
+const pratos: { src: string; label: string; destaque?: boolean }[] = [
+  { src: "/images/vegetariano/prato-02.jpg", label: "Prato do dia — sem carne há décadas", destaque: true },
+  { src: "/images/vegetariano/prato-01.jpg", label: "Arroz, tofu e legumes" },
+  { src: "/images/vegetariano/prato-03.jpg", label: "Feijão, arroz e sementes" },
+  { src: "/images/vegetariano/quinoa-manga.jpg", label: "Quinoa com manga" },
+  { src: "/images/vegetariano/massa-cogumelos.jpg", label: "Massa com cogumelos" },
+  { src: "/images/vegetariano/massa-tomate.jpg", label: "Massa ao molho de tomate e manjericão" },
+  { src: "/images/vegetariano/curry-espinafre.jpg", label: "Curry de espinafre com pão" },
+];
+
+function Galeria({ itens }: { itens: { src: string; label: string; destaque?: boolean }[] }) {
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 auto-rows-[170px] md:auto-rows-[200px] gap-3">
+      {itens.map((obra, index) => (
+        <ScrollReveal
+          key={index}
+          delay={(index % 8) * 0.04}
+          direction="up"
+          className={obra.destaque ? "col-span-2 row-span-2" : ""}
+        >
+          <figure className="relative w-full h-full overflow-hidden bg-white/5 group">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={obra.src}
+              alt={obra.label}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <figcaption className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+              <span className="text-[10px] tracking-widest uppercase text-[#C9A962]">{obra.label}</span>
+            </figcaption>
+          </figure>
+        </ScrollReveal>
+      ))}
+    </div>
+  );
+}
+
 export function SobrePhilosophy() {
   return (
     <section className="py-32 bg-black relative">
@@ -60,6 +106,28 @@ export function SobrePhilosophy() {
               </div>
             </ScrollReveal>
           </div>
+        </div>
+
+        {/* Galeria — Mobilidade elétrica */}
+        <div className="mt-24">
+          <ScrollReveal>
+            <span className="text-[#C9A962] text-xs tracking-[0.3em] uppercase block mb-4">Mobilidade elétrica</span>
+            <h3 className="font-heading text-2xl md:text-3xl font-light mb-8">
+              Dez anos de dois pneus, <span className="text-white/40 italic">zero combustível.</span>
+            </h3>
+          </ScrollReveal>
+          <Galeria itens={scooters} />
+        </div>
+
+        {/* Galeria — Cozinha vegetariana */}
+        <div className="mt-20">
+          <ScrollReveal>
+            <span className="text-[#C9A962] text-xs tracking-[0.3em] uppercase block mb-4">Cozinha vegetariana</span>
+            <h3 className="font-heading text-2xl md:text-3xl font-light mb-8">
+              Há quase três décadas <span className="text-white/40 italic">sem carne no prato.</span>
+            </h3>
+          </ScrollReveal>
+          <Galeria itens={pratos} />
         </div>
       </div>
     </section>

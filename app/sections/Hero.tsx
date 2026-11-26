@@ -58,7 +58,7 @@ export function Hero() {
               className="text-base sm:text-lg text-[#7A7A7A] leading-relaxed mb-10"
             >
               Atendimento médico para adultos e crianças com altas habilidades,
-              ansiedade persistente, insônia e intensidade emocional. Cada
+              ansiedade persistente, insônia e alta intensidade emocional. Cada
               paciente carrega uma história clínica única — e cada tratamento
               começa com escuta verdadeira.
             </motion.p>

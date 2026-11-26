@@ -38,12 +38,20 @@ export function CanNavbar() {
           Cannabis <span className="text-[#2D5A3D]">Medicinal</span>
         </div>
 
-        <a
-          href="#cta"
-          className="hidden sm:inline-flex items-center text-xs tracking-[0.2em] uppercase text-[#2D5A3D] hover:text-[#4A7C5C] font-medium transition-colors"
-        >
-          Agendar Avaliação
-        </a>
+        <div className="hidden sm:flex items-center gap-3">
+          <a
+            href="#habeas-corpus"
+            className="inline-flex items-center text-xs tracking-[0.2em] uppercase text-[#2D5A3D] hover:text-[#4A7C5C] font-medium transition-colors group"
+          >
+            Habeas Corpus
+          </a>
+          <a
+            href="#cta"
+            className="inline-flex items-center text-xs tracking-[0.2em] uppercase text-[#2D5A3D] hover:text-[#4A7C5C] font-medium transition-colors"
+          >
+            Agendar Avaliação
+          </a>
+        </div>
       </div>
     </nav>
   );

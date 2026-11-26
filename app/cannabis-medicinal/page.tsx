@@ -7,13 +7,14 @@ import { CanProportions } from "./sections/CanProportions";
 import { CanSafety } from "./sections/CanSafety";
 import { CanProcess } from "./sections/CanProcess";
 import { CanFAQ } from "./sections/CanFAQ";
+import { CanHC } from "./sections/CanHC";
 import { CanFinalCTA } from "./sections/CanFinalCTA";
 import { Footer } from "../sections/Footer";
 
 export const metadata: Metadata = {
   title: "Cannabis Medicinal Baseada em Evidências | Dr. Anderson Holzwarth",
   description:
-    "O que é cannabis medicinal, como funciona, indicações com evidência científica, proporções CBD:THC, segurança e como é a consulta para prescrição. Página clínica do Dr. Anderson Holzwarth — CRM-SE.",
+    "O que é cannabis medicinal, habeas corpus cannabis medicinal, habeas corpus preventivo cultivo, como funciona, indicações com evidência científica, proporções CBD:THC, segurança e como é a consulta para prescrição. Página clínica do Dr. Anderson Holzwarth — CRM-SE.",
   keywords: [
     "cannabis medicinal",
     "cannabis medicinal baseada em evidências",
@@ -60,6 +61,7 @@ export default function CannabisMedicinalPage() {
       <CanSafety />
       <CanProcess />
       <CanFAQ />
+<CanHC />
       <CanFinalCTA />
       <Footer />
     </main>

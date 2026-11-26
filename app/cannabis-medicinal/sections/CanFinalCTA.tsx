@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, MessageCircle, MapPin } from "lucide-react";
 import Link from "next/link";
-import { VITALLIS_WHATSAPP_LINK, VITALLIS_DISPLAY_PHONE } from "@/lib/constants";
+import { WHATSAPP_LINK, TELEGRAM_LINK, SAMANTHA_WHATSAPP_DISPLAY } from "@/lib/constants";
 
 export function CanFinalCTA() {
   return (
@@ -45,13 +45,13 @@ export function CanFinalCTA() {
           className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
         >
           <a
-            href={VITALLIS_WHATSAPP_LINK}
+            href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center bg-[#C9A962] hover:bg-[#B8984F] text-[#1A1A1A] px-8 py-4 rounded-lg font-medium text-base transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg group"
           >
             <MessageCircle className="mr-2 w-5 h-5" />
-            Agendar pelo WhatsApp
+            Agendar pelo Telegram
           </a>
           <Link
             href="/"
@@ -84,9 +84,9 @@ export function CanFinalCTA() {
             <MessageCircle className="w-5 h-5 text-[#C9A962] flex-shrink-0 mt-0.5" />
             <div>
               <div className="text-xs uppercase tracking-[0.2em] text-white/50 mb-1">
-                Online e WhatsApp
+                Online e Telegram
               </div>
-              <div className="text-sm text-white/85">{VITALLIS_DISPLAY_PHONE}</div>
+              <div className="text-sm text-white/85">{SAMANTHA_WHATSAPP_DISPLAY}</div>
             </div>
           </div>
         </motion.div>
