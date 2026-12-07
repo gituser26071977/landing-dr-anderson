@@ -21,7 +21,7 @@ const perfis = [
     titulo: "Situações que exigem cautela",
     itens: [
       "Histórico de transtornos psiquiátricos graves (psicose, esquizofrenia)",
-      "Dependência química ativa — exige avaliação específica",
+      "Dependência química — requer avaliação especializada e plano terapêutico individualizado",
       "Necessidade de dirigir ou operar máquinas com frequência",
       "Idosos (maior sensibilidade a efeitos adversos)",
       "Gestantes e lactantes — uso geralmente contraindicado",

@@ -1,7 +1,7 @@
 "use client";
 
 import { ScrollReveal } from "../components/ScrollReveal";
-import { Leaf, Moon, Heart, Brain, ArrowRight } from "lucide-react";
+import { Leaf, Moon, Heart, Brain, ArrowRight, RefreshCw } from "lucide-react";
 import Link from "next/link";
 
 const indicacoes = [
@@ -22,6 +22,12 @@ const indicacoes = [
     title: "Regulação emocional",
     description:
       "Auxílio na suavização de oscilações intensas, como ferramenta complementar ao tratamento principal.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Dependência química",
+    description:
+      "Acompanhamento clínico para dependência de álcool, crack e opioides, com a cannabis medicinal como ferramenta coadjuvante quando há indicação.",
   },
 ];
 
@@ -75,13 +81,22 @@ export function Cannabis() {
             </ScrollReveal>
 
             <ScrollReveal delay={0.5}>
-              <a
-                href="/cannabis-medicinal"
-                className="inline-flex items-center justify-center border-2 border-[#2D5A3D] text-[#2D5A3D] hover:bg-[#2D5A3D] hover:text-white px-6 py-3 rounded-lg font-medium text-sm transition-all duration-300 group"
-              >
-                Saber Mais sobre Indicações
-                <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </a>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href="/cannabis-medicinal"
+                  className="inline-flex items-center justify-center border-2 border-[#2D5A3D] text-[#2D5A3D] hover:bg-[#2D5A3D] hover:text-white px-6 py-3 rounded-lg font-medium text-sm transition-all duration-300 group"
+                >
+                  Saber Mais sobre Indicações
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </a>
+                <a
+                  href="/dependencia-quimica"
+                  className="inline-flex items-center justify-center bg-[#2D5A3D] hover:bg-[#4A7C5C] text-white px-6 py-3 rounded-lg font-medium text-sm transition-all duration-300 group"
+                >
+                  Acompanhamento em dependência química
+                  <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </a>
+              </div>
             </ScrollReveal>
           </div>
 
