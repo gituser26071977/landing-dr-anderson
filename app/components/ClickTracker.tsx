@@ -5,6 +5,7 @@ import { useEffect } from "react";
 declare global {
   interface Window {
     umami?: { track: (name: string, data?: Record<string, unknown>) => void };
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
@@ -20,11 +21,13 @@ export default function ClickTracker() {
       const link = target?.closest?.("a") as HTMLAnchorElement | null;
       if (!link) return;
       const href = link.getAttribute("href") || "";
-      if (!window.umami) return;
+      if (!window.umami && !window.gtag) return;
       if (href.includes("wa.me")) {
-        window.umami.track("clique-whatsapp");
+        window.umami?.track("clique-whatsapp");
+        window.gtag?.("event", "clique_whatsapp", { event_category: "conversao" });
       } else if (href.includes("t.me")) {
-        window.umami.track("clique-telegram");
+        window.umami?.track("clique-telegram");
+        window.gtag?.("event", "clique_telegram", { event_category: "conversao" });
       }
     }
     document.addEventListener("click", onClick, true);

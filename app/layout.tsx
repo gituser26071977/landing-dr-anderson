@@ -90,6 +90,18 @@ export default function RootLayout({
         {children}
         <ClickTracker />
         <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-PKWH3BYPKC"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-PKWH3BYPKC', { anonymize_ip: true });
+          `}
+        </Script>
+        <Script
           defer
           src="https://analytics.agentesinteligentes.pro/script.js"
           data-website-id="62a241ca-f5db-4d4e-a4a0-0c7014cbb751"
