@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import ClickTracker from "./components/ClickTracker";
+import ConsentBanner from "./components/ConsentBanner";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -89,6 +90,7 @@ export default function RootLayout({
       >
         {children}
         <ClickTracker />
+        <ConsentBanner />
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-PKWH3BYPKC"
           strategy="afterInteractive"

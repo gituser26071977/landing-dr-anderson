@@ -2,6 +2,11 @@
 
 import { useEffect } from "react";
 
+/** fbq via cast: declarar no Window resolvia como `never` no build do Turbopack. */
+type FbqFn = (...args: unknown[]) => void;
+const getFbq = () =>
+  typeof window === "undefined" ? undefined : (window as unknown as { fbq?: FbqFn }).fbq;
+
 declare global {
   interface Window {
     umami?: { track: (name: string, data?: Record<string, unknown>) => void };
@@ -21,13 +26,15 @@ export default function ClickTracker() {
       const link = target?.closest?.("a") as HTMLAnchorElement | null;
       if (!link) return;
       const href = link.getAttribute("href") || "";
-      if (!window.umami && !window.gtag) return;
+      if (!window.umami && !window.gtag && !getFbq()) return;
       if (href.includes("wa.me")) {
         window.umami?.track("clique-whatsapp");
         window.gtag?.("event", "clique_whatsapp", { event_category: "conversao" });
+        getFbq()?.("track", "Lead", { content_name: "clique-whatsapp" });
       } else if (href.includes("t.me")) {
         window.umami?.track("clique-telegram");
         window.gtag?.("event", "clique_telegram", { event_category: "conversao" });
+        getFbq()?.("track", "Contact", { content_name: "clique-telegram" });
       }
     }
     document.addEventListener("click", onClick, true);
