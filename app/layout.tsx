@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
+import Script from "next/script";
+import ClickTracker from "./components/ClickTracker";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -86,6 +88,13 @@ export default function RootLayout({
         className={`${cormorant.variable} ${inter.variable} font-body antialiased bg-[#FAFAF8] text-[#1A1A1A]`}
       >
         {children}
+        <ClickTracker />
+        <Script
+          defer
+          src="https://analytics.agentesinteligentes.pro/script.js"
+          data-website-id="62a241ca-f5db-4d4e-a4a0-0c7014cbb751"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
